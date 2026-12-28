@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mpox no Brasil e em São Paulo: dados, cenários e plano até o Carnaval 2027</title>
+<meta name="description" content="Dados abertos sobre mpox no Brasil e em São Paulo, cenários interativos até o Carnaval 2027 e um plano de ação baseado em evidências.">
+<meta property="og:title" content="Mpox no Brasil: dados, cenários e plano até o Carnaval 2027">
+<meta property="og:description" content="Painel aberto: onde estão os casos, se a curva virou, quanto a vacina pode mudar e o que fazer antes do Carnaval.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-basic.min.js"></script>
+<style>
+:root{--ink:#14213d;--muted:#5c6b80;--bg:#f7f8fb;--card:#fff;--line:#e3e7ee;--accent:#0f766e;--accent2:#b45309;--warn:#b91c1c;--soft:#e6f4f1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:linear-gradient(135deg,#0f3d3a,#0f766e);color:#fff;padding:40px 20px 34px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}header .wrap{padding:0}
+h1{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.2;margin:.2em 0 .4em}h2{font-size:1.45rem;margin:0 0 .4em}h3{margin:.2em 0 .3em;font-size:1.08rem}
+.lead{font-size:1.08rem;max-width:760px;opacity:.95}.tag{display:inline-block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px}
+.lang{float:right}.lang button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:600}.lang button.on{background:#fff;color:#0f3d3a}
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}nav.toc .wrap{display:flex;gap:16px;overflow-x:auto;padding:10px 20px;font-size:.92rem;white-space:nowrap}nav.toc a{color:var(--accent);text-decoration:none;font-weight:600}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
+.kpi{background:rgba(255,255,255,.12);border-radius:12px;padding:14px}.kpi b{display:block;font-size:1.7rem}.kpi span{font-size:.88rem;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.chart{width:100%;height:380px}.chart.tall{height:440px}
+.note{font-size:.88rem;color:var(--muted)}.callout{border-left:4px solid var(--accent2);background:#fff7ed;padding:12px 14px;border-radius:8px;margin:12px 0}
+.callout.ok{border-color:var(--accent);background:var(--soft)}.callout.bad{border-color:var(--warn);background:#fef2f2}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px;margin:8px 0 6px}
+.controls label{font-size:.9rem;font-weight:600;display:block}.controls output{font-weight:700;color:var(--accent)}input[type=range]{width:100%}
+.presets button{margin:4px 6px 4px 0;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}.presets button:hover{border-color:var(--accent)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}.out div{background:var(--soft);border-radius:10px;padding:10px}.out b{font-size:1.35rem;display:block}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{background:#f1f4f8}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.actions .card{margin:0}.num{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-weight:700;margin-right:6px;font-size:.9rem}
+.cal{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.cal input{padding:6px;border:1px solid var(--line);border-radius:6px}
+footer{padding:30px 0;font-size:.9rem;color:var(--muted)}a{color:var(--accent)}
+@media (max-width:600px){.chart{height:330px}.lang{float:none;margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="lang"><button id="bpt" class="on" onclick="setLang('pt')">PT</button> <button id="ben" onclick="setLang('en')">EN</button></div>
+ <span class="tag" data-i="tag"></span>
+ <h1 data-i="title"></h1>
+ <p class="lead" data-i="lead"></p>
+ <div class="kpis" id="kpis"></div>
+ <p class="note" style="color:#d6f3ee" data-i="updated"></p>
+</div></header>
+<nav class="toc"><div class="wrap">
+ <a href="#curva" data-i="nav1"></a><a href="#onde" data-i="nav2"></a><a href="#virou" data-i="nav3"></a><a href="#carnaval" data-i="nav4"></a><a href="#cenarios" data-i="nav5"></a><a href="#vacina" data-i="nav6"></a><a href="#plano" data-i="nav7"></a><a href="#comprovante" data-i="nav8"></a><a href="#metodo" data-i="nav9"></a>
+</div></nav>
+<main class="wrap">
+
+<section id="curva">
+ <h2 data-i="s1t"></h2><p data-i="s1p"></p>
+ <div class="card"><div id="c_weekly" class="chart tall"></div><p class="note" data-i="s1n"></p></div>
+</section>
+
+<section id="onde">
+ <h2 data-i="s2t"></h2><p data-i="s2p"></p>
+ <div class="grid2">
+  <div class="card"><div id="c_cumul" class="chart"></div><p class="note" data-i="s2n1"></p></div>
+  <div class="card"><div id="c_rates" class="chart"></div><p class="note" data-i="s2n2"></p></div>
+ </div>
+ <div class="card"><h3 data-i="s2ct"></h3><div id="c_spreg" class="chart"></div><p class="note" data-i="s2n3"></p></div>
+</section>
+
+<section id="virou">
+ <h2 data-i="s3t"></h2>
+ <div class="grid2">
+  <div class="card"><div id="c_onset" class="chart"></div></div>
+  <div><p data-i="s3p1"></p><div class="callout" data-i="s3c"></div><p data-i="s3p2"></p></div>
+ </div>
+</section>
+
+<section id="carnaval">
+ <h2 data-i="s4t"></h2><p data-i="s4p"></p>
+ <div class="grid2">
+  <div class="card"><div id="c_carn" class="chart"></div><p class="note" data-i="s4n"></p></div>
+  <div><div class="callout ok" id="carn_result"></div><p data-i="s4p2"></p></div>
+ </div>
+</section>
+
+<section id="cenarios">
+ <h2 data-i="s5t"></h2><p data-i="s5p"></p>
+ <div class="callout" data-i="s5warn"></div>
+ <div class="card">
+  <div class="presets"><span data-i="pre"></span>
+   <button onclick="preset(0.8,1,0)" data-i="p1"></button><button onclick="preset(1.0,1,0)" data-i="p2"></button><button onclick="preset(1.2,1.5,0)" data-i="p3"></button><button onclick="preset(1.2,1.5,0.3)" data-i="p4"></button>
+  </div>
+  <div class="controls">
+   <div><label><span data-i="lR"></span>: <output id="oR"></output></label><input id="R" type="range" min="0.6" max="1.4" step="0.05" value="1.0"></div>
+   <div><label><span data-i="lM"></span>: <output id="oM"></output></label><input id="M" type="range" min="1" max="2" step="0.05" value="1.0"></div>
+   <div><label><span data-i="lC"></span>: <output id="oC"></output></label><input id="C" type="range" min="0" max="0.6" step="0.05" value="0"></div>
+   <div><label><span data-i="lS"></span>: <output id="oS"></output></label><input id="S" type="range" min="100" max="700" step="1" value="261"></div>
+  </div>
+  <div id="c_scen" class="chart tall"></div>
+  <div class="out"><div><span data-i="o1"></span><b id="v1"></b></div><div><span data-i="o2"></span><b id="v2"></b></div><div><span data-i="o3"></span><b id="v3"></b></div><div><span data-i="o4"></span><b id="v4"></b></div></div>
+  <p class="note" data-i="s5n"></p>
+ </div>
+</section>
+
+<section id="vacina">
+ <h2 data-i="s6t"></h2><p data-i="s6p"></p>
+ <div class="grid2">
+  <div class="card"><div id="c_vac" class="chart"></div><p class="note" data-i="s6n"></p></div>
+  <div class="card"><h3 data-i="calt"></h3><p data-i="calp"></p>
+   <div class="cal"><label><span data-i="cald"></span><br><input type="date" id="evd" value="2027-02-05"></label></div>
+   <table style="margin-top:10px"><tr><th data-i="ct1"></th><td id="d1"></td></tr><tr><th data-i="ct2"></th><td id="d2"></td></tr><tr><th data-i="ct3"></th><td id="d3"></td></tr></table>
+   <p class="note" data-i="caln"></p>
+  </div>
+ </div>
+</section>
+
+<section id="plano">
+ <h2 data-i="s7t"></h2><p data-i="s7p"></p>
+ <div class="actions" id="actions"></div>
+ <div class="card"><h3 data-i="trigt"></h3><table id="trig"></table><p class="note" data-i="trign"></p></div>
+</section>
+
+<section id="comprovante">
+ <h2 data-i="s8t"></h2><p data-i="s8p"></p>
+ <div class="card"><table id="crit"></table></div>
+ <div class="callout ok" data-i="s8alt"></div>
+ <p class="note" data-i="s8n"></p>
+</section>
+
+<section id="metodo">
+ <h2 data-i="s9t"></h2><div data-i="s9p"></div>
+ <h3 data-i="srct"></h3><ul id="sources" class="note"></ul>
+</section>
+</main>
+<footer><div class="wrap" data-i="foot"></div></footer>
+
+<script>
+const T={pt:{
+tag:"Dados abertos · independente · atualizado semanalmente",
+title:"Mpox no Brasil e em São Paulo: o que os dados dizem antes do Carnaval 2027",
+lead:"Onde estão os casos, se a curva já virou, se o Carnaval costuma aumentar os casos, quanto a vacina pode mudar e o que fazer agora. Cada número tem fonte e você pode testar os cenários.",
+updated:"Série da OMS até {who}; boletins oficiais até {last}. Gerado em {gen}.",
+k1:"casos confirmados no Brasil em 2026",k2:"no estado de SP ({r} por 100 mil)",k3:"internações · {d} mortes",k4:"1ª dose até 22/01 para estar protegido no Carnaval",
+nav1:"A curva",nav2:"Onde",nav3:"Já virou?",nav4:"Efeito Carnaval",nav5:"Cenários",nav6:"Vacina",nav7:"Plano",nav8:"Comprovante?",nav9:"Método",
+s1t:"1. A curva nacional desde 2022",s1p:"Casos semanais confirmados e prováveis no Brasil, validados pela OMS. A onda de 2026 começou em setembro e cresceu cerca de {g}% por semana, dobrando a cada {dbl} semanas (R implícito ≈ {R}).",
+s1n:"Fonte: OMS, API pública xMart. Datas de notificação à OMS. As linhas verticais marcam a terça-feira de Carnaval. Os dados da OMS chegam com algumas semanas de atraso.",
+s2t:"2. Onde estão os casos",s2p:"São Paulo tem o maior número de casos, mas não a maior taxa. Por habitante, Fortaleza e a cidade do Rio estão à frente.",
+s2n1:"Totais de 2026 em boletins oficiais (Ministério da Saúde e secretarias). Cada ponto tem um link de fonte em data/sources.",s2n2:"Casos por 100 mil habitantes (IBGE, Censo 2022). MG e DF com dados de 30/11.",
+s2ct:"Cidade de São Paulo: casos por região",s2n3:"Boletim Mpox da Secretaria Municipal da Saúde (CeVeSP). O boletim semanal de 2026 é publicado só como imagem; por isso pedimos os dados via LAI.",
+s3t:"3. A curva já virou?",s3p1:"O Ministério da Saúde informou que, nos cinco estados com mais casos (CE, DF, MG, RJ e SP), os casos por data de início dos sintomas caíram de {a} (22 a 28/11) para {b} (6 a 12/12).",
+s3c:"<b>Cuidado:</b> semanas recentes sempre parecem menores, porque muitos casos com sintomas nesses dias ainda não foram notificados. A queda real deve ser menor do que parece. Matematicamente, a queda informada equivale a R ≈ {R}.",
+s3p2:"Enquanto isso, o Ministério aponta alta na Paraíba, no Maranhão, na Bahia, em Pernambuco e no Rio Grande do Sul. A onda pode estar se deslocando, e não acabando.",
+s4t:"4. O Carnaval costuma aumentar os casos?",s4p:"Comparamos a média de casos 2 a 5 semanas após cada Carnaval (2023 a 2026) com as 6 semanas anteriores, e repetimos a conta em 66 datas comuns ('placebo') dos mesmos anos.",
+s4n:"Barras: razão pós/pré de cada Carnaval. Faixa cinza: 80% das datas comuns. Linha: mediana das datas comuns.",
+carnres:"<b>Resultado:</b> nos dados nacionais, o Carnaval não se destacou das semanas comuns (razão média {real} contra mediana {plac} das datas comuns; p = {p}). O aumento de 2026 após o Carnaval (de 15 para 27 casos, segundo o Ministério) existiu, mas foi do tamanho das oscilações normais.",
+s4p2:"Isso <b>não</b> quer dizer que o Carnaval é seguro: os números de 2023 a 2025 eram pequenos, a série é nacional e por data de notificação, e em 2027 haverá muito mais vírus circulando no começo da festa, inclusive o clado Ib. Por isso, nos cenários, o efeito do Carnaval é um controle que você escolhe, não um número inventado.",
+s5t:"5. Cenários até depois do Carnaval",s5p:"Escolha quanto a transmissão muda, quanto o Carnaval pode aumentá-la e quantas pessoas da rede de maior risco recebem a vacina a tempo. O gráfico mostra os casos semanais de dezembro até abril de 2027.",
+s5warn:"<b>Não é previsão.</b> É uma ferramenta para comparar decisões: o que acontece se nada mudar, se o Carnaval aumentar a transmissão, e quanto a vacina pode compensar.",
+pre:"Cenários prontos:",p1:"Queda (R 0,8)",p2:"Platô (R 1,0)",p3:"Repique + Carnaval",p4:"Repique + Carnaval + vacina",
+lR:"Transmissão (R)",lM:"Aumento no Carnaval",lC:"Cobertura vacinal da rede de maior risco",lS:"Casos/semana no início (dez)",
+o1:"Casos na semana do Carnaval",o2:"Pico após o Carnaval",o3:"Total dez–abr",o4:"Casos evitados pela vacina",
+s5n:"Modelo: casos semanais × R_ef^(7/8,5), com R_ef = R × (1 − cobertura × 75%). A cobertura sobe em 6 semanas. Ponto de partida: 226 casos (6-12/12) nos 5 maiores estados ÷ 86,7% de participação = cerca de 261 por semana no Brasil.",
+s6t:"6. Vacina: onde está faltando e até quando dá tempo",s6p:"A vacina é para grupos definidos pelo Ministério (pessoas com HIV, usuários de PrEP, profissionais de laboratório e pós-exposição dos 18 aos 49 anos). Em 2026, o Rio aplicou {rj} doses por caso confirmado; São Paulo, {sp}; o Ceará, {ce}.",
+s6n:"Doses aplicadas em 2026 até 20/12 (Ministério da Saúde) ÷ casos confirmados até 22/12.",
+calt:"Calculadora: até quando se vacinar",calp:"A proteção começa cerca de 14 dias após a dose. Uma dose protege cerca de 75%; duas, cerca de 83% (meta-análise de 100 estudos).",cald:"Data do evento",
+ct1:"Última data para 1 dose",ct2:"Última data para a 2ª dose",ct3:"Última data para a 1ª dose (esquema completo)",
+caln:"Para o Carnaval 2027 (a partir de 5/2), o esquema completo já não cabe. A prioridade é uma dose para o maior número de pessoas elegíveis até 22/01.",
+s7t:"7. Plano de ação baseado em dados",s7p:"Oito ações concretas, da mais urgente para a de médio prazo. O texto completo está em docs/PLANO_DE_ACAO.md.",
+trigt:"Gatilhos objetivos (exemplo para debate)",trign:"Os limites são ilustrativos e devem ser calibrados pela vigilância local.",
+s8t:"8. E exigir comprovante de vacina na entrada de saunas e festas?",s8p:"O STF admite restringir a frequência a lugares para estimular a vacinação (ADI 6586), mas com condições. Veja como a proposta se sai hoje:",
+s8alt:"<b>Alternativa: vacina na porta.</b> Em vez de barrar, levar vacina e teste para dentro desses locais, em datas combinadas com os organizadores, com sigilo e um selo de 'local parceiro'. Isso aumenta as primeiras doses antes de 22/01 sem expor ninguém.",
+s8n:"Não é parecer jurídico. Análise completa em docs/EXIGENCIA_COMPROVANTE.md.",
+s9t:"Método, limites e como contribuir",
+s9p:"<p>O código, os dados e os cálculos são abertos. A série nacional vem da OMS; os totais de 2026, de boletins oficiais compilados com link para cada número. Testes automáticos conferem os cálculos.</p><p><b>Limites:</b> não há série pública por município e semana em formato aberto (pedimos via LAI); dados de imprensa podem misturar confirmados e prováveis; o modelo é simples e não separa redes, grupos ou clados.</p><p><b>Contribua:</b> se você tem um boletim municipal com dados semanais, abra uma issue no GitHub.</p>",
+srct:"Fontes",
+foot:"Projeto independente de Antonio Tavares. Dados públicos, código aberto (MIT). Não substitui as orientações do Ministério da Saúde nem das secretarias de saúde. <a href='https://github.com/tavarestn/mpox-brasil'>github.com/tavarestn/mpox-brasil</a>",
+axCases:"casos por semana",axWeek:"semana",carn:"Carnaval",
+acts:[["Vacinar antes, onde falta","Uma dose até 22/01 para o maior número de elegíveis, com a nova remessa priorizando municípios com mais casos por 100 mil e menos doses por caso. SP aplicou 3,3 doses por caso; o RJ, 11,7."],["Levar a vacina às pessoas","Postos itinerantes em saunas, festas, clubes, eventos LGBTQIA+ e blocos, combinados com os organizadores, à noite e no fim de semana."],["Sigilo sempre","Sem fila exposta e sem registro que revele HIV ou PrEP (Lei 14.289/2022). Sem sigilo, as pessoas não aparecem."],["Testar rápido","Teste em serviços de IST/HIV, UBS de referência e postos itinerantes, com resultado em até 48 h. Cerca de 60% dão negativo: testar é rotina."],["Isolamento com apoio","Atestado e orientação clara durante as lesões; preservativo por 12 semanas após a recuperação (OPAS)."],["Comunicar sem estigma","Falar de contatos e comportamentos, não de identidades, junto com organizações da sociedade civil. O clado Ib também se transmite em casa."],["Protocolo voluntário para locais","Informação na entrada, vacina e teste em datas marcadas, preservativos, lavagem de toalhas e roupas de cama, e selo de 'local parceiro'."],["Dados abertos","Casos por município, semana de início dos sintomas, clado e internação, toda semana, anônimos. Pedido via LAI pronto no repositório."]],
+trig:[["Situação no município (por início de sintomas)","Resposta"],["Crescimento acima de 30% por semana, por 2 semanas","Postos itinerantes e mais vacinação pós-exposição"],["Mais de 5 casos por 100 mil em 4 semanas","Campanha local com organizadores e equipes extras de teste"],["Clado Ib sem vínculo com viagem","Investigação de contatos em 24 h e vacina para contatos"],["Internações subindo por 2 semanas","Alerta à rede hospitalar e revisão de antivirais"]],
+crit:[["Critério do STF","Situação da mpox hoje","Atende?"],["Vacina distribuída de forma universal e gratuita","Restrita a grupos; a OMS não recomenda vacinação em massa","Não"],["Base em evidência e proporcionalidade","Há medidas menos gravosas e eficazes (vacinar e testar no local)","Duvidoso"],["Respeito à dignidade e aos direitos","O comprovante revela o motivo da elegibilidade (HIV ou PrEP), protegido por lei","Risco alto"],["Viável a tempo","2 doses com 28 dias de intervalo + 14 dias para a proteção","Não, para o Carnaval"]]
+},
+en:{
+tag:"Open data · independent · updated weekly",
+title:"Mpox in Brazil and São Paulo: what the data say before Carnival 2027",
+lead:"Where the cases are, whether the curve has turned, whether Carnival usually raises cases, how much vaccines can change things, and what to do now. Every number has a source, and you can test the scenarios.",
+updated:"WHO series up to {who}; official bulletins up to {last}. Built on {gen}.",
+k1:"confirmed cases in Brazil in 2026",k2:"in São Paulo state ({r} per 100k)",k3:"hospitalisations · {d} deaths",k4:"first dose by 22 Jan to be protected at Carnival",
+nav1:"The curve",nav2:"Where",nav3:"Has it turned?",nav4:"Carnival effect",nav5:"Scenarios",nav6:"Vaccine",nav7:"Plan",nav8:"Proof of vaccination?",nav9:"Method",
+s1t:"1. The national curve since 2022",s1p:"Weekly confirmed and probable cases in Brazil, validated by WHO. The 2026 wave began in September and grew about {g}% a week, doubling every {dbl} weeks (implied R ≈ {R}).",
+s1n:"Source: WHO public xMart API, by date reported to WHO. Vertical lines mark Carnival Tuesday. WHO data arrive a few weeks late.",
+s2t:"2. Where the cases are",s2p:"São Paulo has the most cases, but not the highest rate. Per person, Fortaleza and the city of Rio lead.",
+s2n1:"2026 totals from official bulletins (Ministry of Health and state departments). Each point links to its source in data/sources.",s2n2:"Cases per 100,000 people (IBGE, 2022 Census). MG and DF as of 30 Nov.",
+s2ct:"City of São Paulo: cases by region",s2n3:"City Health Department mpox bulletin (CeVeSP). The 2026 weekly bulletin is published only as an image, so the data were requested under the access-to-information law.",
+s3t:"3. Has the curve turned?",s3p1:"The Ministry of Health reported that in the five states with most cases (CE, DF, MG, RJ, SP), cases by symptom-onset date fell from {a} (22–28 Nov) to {b} (6–12 Dec).",
+s3c:"<b>Careful:</b> recent weeks always look smaller, because many people with symptoms in those days have not been reported yet. The real fall is likely smaller than it looks. The reported fall is equivalent to R ≈ {R}.",
+s3p2:"Meanwhile the Ministry reports rises in Paraíba, Maranhão, Bahia, Pernambuco and Rio Grande do Sul. The wave may be moving rather than ending.",
+s4t:"4. Does Carnival usually raise cases?",s4p:"We compared average cases 2–5 weeks after each Carnival (2023–2026) with the 6 weeks before, and repeated the calculation on 66 ordinary ('placebo') dates in the same years.",
+s4n:"Bars: after/before ratio for each Carnival. Grey band: 80% of ordinary dates. Line: their median.",
+carnres:"<b>Result:</b> in national data, Carnival did not stand out from ordinary weeks (mean ratio {real} vs {plac} median for ordinary dates; p = {p}). The 2026 post-Carnival rise (15 to 27 cases, per the Ministry) was real but within normal swings.",
+s4p2:"This does <b>not</b> mean Carnival is safe: numbers in 2023–2025 were small, the series is national and by report date, and in 2027 much more virus will be circulating when the festivities start, including clade Ib. So in the scenarios the Carnival effect is a dial you choose, not an invented number.",
+s5t:"5. Scenarios through Carnival and after",s5p:"Choose how transmission changes, how much Carnival may raise it, and how much of the highest-risk network gets vaccinated in time. The chart shows weekly cases from December to April 2027.",
+s5warn:"<b>Not a forecast.</b> It is a tool to compare decisions: what happens if nothing changes, if Carnival raises transmission, and how much vaccination can offset it.",
+pre:"Presets:",p1:"Decline (R 0.8)",p2:"Plateau (R 1.0)",p3:"Rebound + Carnival",p4:"Rebound + Carnival + vaccine",
+lR:"Transmission (R)",lM:"Carnival boost",lC:"Vaccine coverage of highest-risk network",lS:"Cases/week at start (Dec)",
+o1:"Cases in Carnival week",o2:"Peak after Carnival",o3:"Total Dec–Apr",o4:"Cases averted by vaccine",
+s5n:"Model: weekly cases × R_eff^(7/8.5), with R_eff = R × (1 − coverage × 75%). Coverage ramps up over 6 weeks. Start: 226 cases (6–12 Dec) in the 5 biggest states ÷ 86.7% share ≈ 261 per week in Brazil.",
+s6t:"6. Vaccine: where it is lacking, and the deadline",s6p:"The vaccine is for groups set by the Ministry (people with HIV, PrEP users, lab workers, and post-exposure for ages 18–49). In 2026 Rio gave {rj} doses per confirmed case; São Paulo {sp}; Ceará {ce}.",
+s6n:"Doses given in 2026 up to 20 Dec (Ministry of Health) ÷ confirmed cases up to 22 Dec.",
+calt:"Calculator: vaccination deadline",calp:"Protection starts about 14 days after a dose. One dose gives about 75% protection; two give about 83% (meta-analysis of 100 studies).",cald:"Event date",
+ct1:"Last date for 1 dose",ct2:"Last date for dose 2",ct3:"Last date for dose 1 (full course)",
+caln:"For Carnival 2027 (from 5 Feb) the full course no longer fits. The priority is one dose for as many eligible people as possible by 22 Jan.",
+s7t:"7. A data-based action plan",s7p:"Eight concrete actions, from most urgent to medium term. Full text in docs/PLANO_DE_ACAO.md.",
+trigt:"Objective triggers (example for discussion)",trign:"Thresholds are illustrative and must be calibrated by local surveillance.",
+s8t:"8. What about requiring proof of vaccination to enter saunas and parties?",s8p:"Brazil's Supreme Court allows restricting access to places to encourage vaccination (ADI 6586), under conditions. How the idea scores today:",
+s8alt:"<b>Alternative: vaccine at the door.</b> Instead of turning people away, bring vaccines and tests into these venues on agreed dates, confidentially, with a 'partner venue' label. This raises first doses before 22 Jan without exposing anyone.",
+s8n:"Not legal advice. Full analysis in docs/EXIGENCIA_COMPROVANTE.md.",
+s9t:"Method, limits and how to contribute",
+s9p:"<p>Code, data and calculations are open. The national series comes from WHO; 2026 totals from official bulletins, each with a source link. Automated tests check the calculations.</p><p><b>Limits:</b> there is no open public series by municipality and week (requested under the access-to-information law); press figures may mix confirmed and probable cases; the model is simple and does not separate networks, groups or clades.</p><p><b>Contribute:</b> if you have a municipal bulletin with weekly data, open a GitHub issue.</p>",
+srct:"Sources",
+foot:"Independent project by Antonio Tavares. Public data, open code (MIT). Does not replace guidance from Brazil's Ministry of Health or health departments. <a href='https://github.com/tavarestn/mpox-brasil'>github.com/tavarestn/mpox-brasil</a>",
+axCases:"cases per week",axWeek:"week",carn:"Carnival",
+acts:[["Vaccinate early, where doses are short","One dose by 22 Jan for as many eligible people as possible, sending the new batch first to places with more cases per 100k and fewer doses per case. SP gave 3.3 doses per case; RJ 11.7."],["Take the vaccine to people","Mobile posts in saunas, parties, clubs, LGBTQIA+ events and Carnival blocks, agreed with organisers, at night and at weekends."],["Always confidential","No visible queue and no record that reveals HIV or PrEP status (Law 14,289/2022). Without confidentiality, people stay away."],["Test fast","Tests at STI/HIV services, reference clinics and mobile posts, with results within 48 h. About 60% are negative: testing is routine care."],["Isolation with support","Sick notes and clear guidance while lesions last; condoms for 12 weeks after recovery (PAHO)."],["Communicate without stigma","Talk about contacts and behaviours, not identities, together with civil-society groups. Clade Ib also spreads at home."],["Voluntary venue protocol","Information at the entrance, vaccine and test days, condoms, washing towels and bedding, and a 'partner venue' label."],["Open data","Weekly anonymous cases by municipality, symptom-onset week, clade and hospitalisation. A ready access-to-information request is in the repo."]],
+trig:[["Situation in the municipality (by symptom onset)","Response"],["Growth above 30% a week for 2 weeks","Mobile posts and more post-exposure vaccination"],["Over 5 cases per 100k in 4 weeks","Local campaign with organisers and extra testing teams"],["Clade Ib with no travel link","Contact tracing within 24 h and vaccine for contacts"],["Hospitalisations rising for 2 weeks","Alert hospitals and review antiviral stock"]],
+crit:[["Supreme Court criterion","Mpox today","Met?"],["Vaccine distributed universally and free","Restricted to groups; WHO does not recommend mass vaccination","No"],["Evidence-based and proportionate","Less burdensome, effective options exist (vaccinate and test on site)","Doubtful"],["Respect for dignity and rights","Proof reveals why the person was eligible (HIV or PrEP), protected by law","High risk"],["Feasible in time","2 doses 28 days apart + 14 days to protection","Not for Carnival"]]
+}};
+let L=(new URLSearchParams(location.search).get('lang')==='en'||location.pathname.includes('/en'))?'en':'pt';
+let D=null;
+const fmt=(n,d=0)=>Number(n).toLocaleString(L==='pt'?'pt-BR':'en-GB',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fdate=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString(L==='pt'?'pt-BR':'en-GB',{day:'2-digit',month:'short',year:'numeric'})};
+function tr(k,vars){let s=T[L][k]||'';for(const v in (vars||{}))s=s.split('{'+v+'}').join(vars[v]);return s}
+function setLang(l){L=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';document.getElementById('bpt').classList.toggle('on',l==='pt');document.getElementById('ben').classList.toggle('on',l==='en');render()}
+const cfg={displayModeBar:false,responsive:true};
+const lay=(o)=>Object.assign({margin:{l:55,r:15,t:30,b:45},font:{family:'system-ui,sans-serif',size:12,color:'#14213d'},paper_bgcolor:'#fff',plot_bgcolor:'#fff',hovermode:'x unified',legend:{orientation:'h',y:-0.2}},o);
+
+function render(){
+ const s=D.summary;
+ document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(T[L][k]!==undefined&&typeof T[L][k]==='string')e.innerHTML=T[L][k]});
+ const sp=s.rates.find(r=>r.geo==='SP');
+ document.querySelector('[data-i=updated]').innerHTML=tr('updated',{who:fdate(s.who_last_week),last:fdate(s.latest.BR.date),gen:fdate(s.generated)});
+ document.getElementById('kpis').innerHTML=[[fmt(s.latest.BR.cases),tr('k1')],[fmt(s.latest.SP.cases),tr('k2',{r:fmt(sp.per_100k,1)})],[fmt(s.hospitalizations_2026),tr('k3',{d:s.deaths_2026})],[fdate(s.deadlines.one_dose_by),tr('k4')]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ document.querySelector('[data-i=s1p]').innerHTML=tr('s1p',{g:fmt(s.surge.growth_per_week*100),dbl:fmt(s.surge.doubling_weeks,1),R:fmt(s.surge.R_implied,2)});
+ document.querySelector('[data-i=s3p1]').innerHTML=tr('s3p1',{a:fmt(s.onset.from),b:fmt(s.onset.to)});
+ document.querySelector('[data-i=s3c]').innerHTML=tr('s3c',{R:fmt(s.onset.R_implied,2)});
+ const vv={};s.vaccine.forEach(v=>vv[v.uf]=fmt(v.doses_per_case,1));
+ document.querySelector('[data-i=s6p]').innerHTML=tr('s6p',{rj:vv.RJ,sp:vv.SP,ce:vv.CE});
+ document.getElementById('carn_result').innerHTML=tr('carnres',{real:fmt(s.carnival.real_mean_ratio,2),plac:fmt(s.carnival.placebo_median,2),p:fmt(s.carnival.p_value,2)});
+ document.getElementById('actions').innerHTML=T[L].acts.map((a,i)=>`<div class="card"><h3><span class="num">${i+1}</span>${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+ const tbl=(id,rows)=>{document.getElementById(id).innerHTML=rows.map((r,i)=>'<tr>'+r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')+'</tr>').join('')};
+ tbl('trig',T[L].trig);tbl('crit',T[L].crit);
+ document.getElementById('sources').innerHTML=D.sources.map(x=>`<li>${x[0]}: <a href="${x[1]}">${new URL(x[1]).hostname}</a></li>`).join('')+'<li>OMS / WHO xMart: <a href="https://worldhealthorg.shinyapps.io/mpx_global/">worldhealthorg.shinyapps.io/mpx_global</a></li><li>STF ADI 6586: <a href="https://noticias.stf.jus.br/?p=52224">noticias.stf.jus.br</a></li><li>Lei 14.289/2022: <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/L14289.htm">planalto.gov.br</a></li><li>MVA-BN VE: <a href="https://elischolar.library.yale.edu/ysphtdl/2600">Yale living review (2026)</a></li>';
+ charts();scen();cal();
+}
+
+function charts(){
+ const s=D.summary,w=D.weekly;
+ const shapes=Object.values(D.carnivals).map(d=>({type:'line',x0:d,x1:d,yref:'paper',y0:0,y1:1,line:{color:'#b45309',width:1,dash:'dot'}}));
+ const ann=Object.values(D.carnivals).map(d=>({x:d,yref:'paper',y:1.02,text:T[L].carn,showarrow:false,font:{size:10,color:'#b45309'}}));
+ Plotly.react('c_weekly',[{x:w.map(r=>r.week),y:w.map(r=>r.cases),type:'scatter',mode:'lines',line:{color:'#0f766e',width:2},fill:'tozeroy',fillcolor:'rgba(15,118,110,.12)',name:T[L].axCases}],lay({shapes,annotations:ann,yaxis:{title:T[L].axCases,type:'log',dtick:1},showlegend:false}),cfg);
+ const names={BR:'Brasil',SP:'SP',RJ:'RJ',CE:'CE'},cols={BR:'#14213d',SP:'#0f766e',RJ:'#b45309',CE:'#7c3aed'};
+ Plotly.react('c_cumul',Object.keys(D.cumulative).map(g=>({x:D.cumulative[g].map(r=>r.date),y:D.cumulative[g].map(r=>r.value),name:names[g],mode:'lines+markers',line:{color:cols[g]}})),lay({yaxis:{title:L==='pt'?'casos acumulados em 2026':'cumulative cases 2026'},xaxis:{range:['2026-11-05','2026-12-25']}}),cfg);
+ const rs=s.rates.filter(r=>r.geo!=='BR').slice().reverse();
+ Plotly.react('c_rates',[{type:'bar',orientation:'h',y:rs.map(r=>r.geo+(r.level==='capital'?(L==='pt'?' (capital)':' (city)'):'')),x:rs.map(r=>r.per_100k),marker:{color:rs.map(r=>r.level==='capital'?'#b45309':'#0f766e')},text:rs.map(r=>fmt(r.per_100k,1)),textposition:'outside',hovertemplate:'%{x} / 100k<extra></extra>'}],lay({margin:{l:130,r:30,t:20,b:40},xaxis:{title:L==='pt'?'casos por 100 mil':'cases per 100k'},hovermode:'closest'}),cfg);
+ const sr=D.sp_regions;
+ Plotly.react('c_spreg',[{type:'bar',x:sr.map(r=>r.region),y:sr.map(r=>r.cases_2025),name:'2025',marker:{color:'#0f766e'}},{type:'bar',x:sr.map(r=>r.region),y:sr.map(r=>r.cases_2022_2025),name:L==='pt'?'2022 a jan/2026':'2022 to Jan 2026',marker:{color:'#94a3b8'},yaxis:'y2'}],lay({barmode:'group',yaxis:{title:'2025'},yaxis2:{overlaying:'y',side:'right',title:'2022-2026',showgrid:false},hovermode:'x'}),cfg);
+ Plotly.react('c_onset',[{type:'bar',x:[L==='pt'?'22-28/11':'22-28 Nov',L==='pt'?'6-12/12':'6-12 Dec'],y:[s.onset.from,s.onset.to],marker:{color:['#0f766e','#5eead4']},text:[s.onset.from,s.onset.to],textposition:'outside'}],lay({title:{text:L==='pt'?'CE+DF+MG+RJ+SP, por início de sintomas':'CE+DF+MG+RJ+SP, by symptom onset',font:{size:13}},yaxis:{title:T[L].axCases,range:[0,520]},hovermode:'closest'}),cfg);
+ const by=s.carnival.by_year,yrs=Object.keys(by);
+ Plotly.react('c_carn',[{type:'bar',x:yrs,y:yrs.map(y=>by[y].ratio_raw),marker:{color:yrs.map(y=>by[y].ratio_raw>1?'#b45309':'#0f766e')},text:yrs.map(y=>fmt(by[y].ratio_raw,2)),textposition:'outside',name:T[L].carn}],lay({shapes:[{type:'rect',xref:'paper',x0:0,x1:1,y0:s.carnival.placebo_p10,y1:s.carnival.placebo_p90,fillcolor:"rgba(148,163,184,.25)",line:{width:0},layer:"below"},{type:'line',xref:'paper',x0:0,x1:1,y0:s.carnival.placebo_median,y1:s.carnival.placebo_median,line:{color:'#475569',dash:'dash'}},{type:'line',xref:'paper',x0:0,x1:1,y0:1,y1:1,line:{color:'#14213d',width:1}}],yaxis:{title:L==='pt'?'casos depois ÷ antes':'cases after ÷ before',range:[0,2.6]},showlegend:false,hovermode:'closest'}),cfg);
+ const v=s.vaccine;
+ Plotly.react('c_vac',[{type:'bar',x:v.map(r=>r.uf),y:v.map(r=>r.doses_per_case),marker:{color:v.map(r=>r.uf==='SP'?'#b91c1c':'#0f766e')},text:v.map(r=>fmt(r.doses_per_case,1)),textposition:'outside',customdata:v.map(r=>[r.doses_2026,r.cases_2026]),hovertemplate:'%{customdata[0]} doses / %{customdata[1]} casos<extra></extra>'}],lay({yaxis:{title:L==='pt'?'doses aplicadas por caso (2026)':'doses given per case (2026)',range:[0,14]},hovermode:'closest'}),cfg);
+}
+
+// scenario model, same formula as src/mpox/analysis.py::scenario
+const SI=8.5/7,VE=0.75;
+function model(start,c0,R,weeks,ev,mult,cov){const out=[];let c=c0;for(let k=0;k<weeks;k++){const d=new Date(start+'T12:00:00');d.setDate(d.getDate()+7*k);const cv=cov*Math.min(1,k/6);const re=R*(1-cv*VE);out.push({w:d.toISOString().slice(0,10),c:c,re:re});const de=new Date(ev+'T12:00:00'),end=new Date(d);end.setDate(end.getDate()+7);const b=(de>=d&&de<end)?mult:1;c=c*Math.pow(re,1/SI)*b}return out}
+function preset(R,M,C){document.getElementById('R').value=R;document.getElementById('M').value=M;document.getElementById('C').value=C;scen()}
+function scen(){
+ const R=+document.getElementById('R').value,M=+document.getElementById('M').value,C=+document.getElementById('C').value,S=+document.getElementById('S').value;
+ document.getElementById('oR').textContent=fmt(R,2);document.getElementById('oM').textContent=(M>1?'+':'')+fmt((M-1)*100)+'%';document.getElementById('oC').textContent=fmt(C*100)+'%';document.getElementById('oS').textContent=fmt(S);
+ const ev=D.carnivals['2027'],st=D.scenario_start,W=18;
+ const a=model(st,S,R,W,ev,M,C),b=model(st,S,R,W,ev,M,0);
+ const ci=a.findIndex(r=>{const d=new Date(r.w+'T12:00:00'),e=new Date(ev+'T12:00:00');return e>=d&&(e-d)<7*864e5});
+ const tot=a.reduce((x,r)=>x+r.c,0),totb=b.reduce((x,r)=>x+r.c,0),peak=Math.max(...a.slice(ci).map(r=>r.c));
+ document.getElementById('v1').textContent=fmt(a[ci].c);document.getElementById('v2').textContent=fmt(peak);document.getElementById('v3').textContent=fmt(tot);document.getElementById('v4').textContent=C>0?fmt(totb-tot):'–';
+ const traces=[{x:a.map(r=>r.w),y:a.map(r=>r.c),name:L==='pt'?'cenário escolhido':'chosen scenario',mode:'lines+markers',line:{color:'#0f766e',width:3}}];
+ if(C>0)traces.push({x:b.map(r=>r.w),y:b.map(r=>r.c),name:L==='pt'?'mesmo cenário sem vacina':'same, no vaccine',mode:'lines',line:{color:'#94a3b8',dash:'dash'}});
+ Plotly.react("c_scen",traces,lay({shapes:[{type:'rect',x0:'2027-02-05',x1:'2027-02-10',yref:'paper',y0:0,y1:1,fillcolor:'rgba(180,83,9,.15)',line:{width:0}}],annotations:[{x:'2027-02-07',yref:'paper',y:1.04,text:T[L].carn+' 2027',showarrow:false,font:{color:'#b45309'}}],yaxis:{title:T[L].axCases,rangemode:'tozero'}}),cfg);
+}
+function cal(){const v=document.getElementById('evd').value;if(!v)return;const e=new Date(v+'T12:00:00');const f=n=>{const d=new Date(e);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};document.getElementById('d1').textContent=fdate(f(14));document.getElementById('d2').textContent=fdate(f(14));document.getElementById('d3').textContent=fdate(f(42))}
+['R','M','C','S'].forEach(id=>document.getElementById(id).addEventListener('input',scen));document.getElementById('evd').addEventListener('input',cal);
+fetch((location.pathname.includes('/en')?'../':'')+'data/site.json').then(r=>r.json()).then(j=>{D=j;document.getElementById('S').value=j.summary.onset.national_start_estimate;setLang(L)}).catch(e=>{document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="callout bad">Erro ao carregar os dados / failed to load data: '+e+'</p>')});
+</script>
+</body>
+</html>

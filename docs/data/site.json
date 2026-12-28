@@ -1,0 +1,2001 @@
+{
+ "summary": {
+  "generated": "2026-12-28",
+  "who_last_week": "2026-10-26",
+  "latest": {
+   "SP": {
+    "date": "2026-12-22",
+    "cases": 1024
+   },
+   "BR": {
+    "date": "2026-12-22",
+    "cases": 3379
+   },
+   "RJ": {
+    "date": "2026-12-22",
+    "cases": 894
+   },
+   "CE": {
+    "date": "2026-12-22",
+    "cases": 486
+   },
+   "MG": {
+    "date": "2026-11-30",
+    "cases": 91
+   },
+   "DF": {
+    "date": "2026-11-30",
+    "cases": 87
+   },
+   "São Paulo": {
+    "date": "2026-12-22",
+    "cases": 628
+   },
+   "Rio de Janeiro": {
+    "date": "2026-12-22",
+    "cases": 620
+   },
+   "Fortaleza": {
+    "date": "2026-12-22",
+    "cases": 375
+   },
+   "Brasília": {
+    "date": "2026-12-22",
+    "cases": 149
+   }
+  },
+  "deaths_2026": 5,
+  "hospitalizations_2026": 351,
+  "profile": {
+   "male_share": 0.943,
+   "age_30_39_share": 0.448,
+   "hiv_share": 0.33,
+   "hospitalized_share": 0.104,
+   "icu_share": 0.016
+  },
+  "surge": {
+   "weeks": 8,
+   "growth_per_week": 0.328,
+   "doubling_weeks": 2.442,
+   "R_implied": 1.412
+  },
+  "carnival": {
+   "real_mean_ratio": 0.7601466410032877,
+   "placebo_median": 0.8306190025679145,
+   "placebo_p10": 0.6140278917145201,
+   "placebo_p90": 2.3365268253327955,
+   "p_value": 0.8758,
+   "n_placebo": 66,
+   "by_year": {
+    "2023": {
+     "baseline_mean": 22.333,
+     "post_mean": 9.25,
+     "ratio_raw": 0.414,
+     "ratio_trend": 4.831
+    },
+    "2024": {
+     "baseline_mean": 38.667,
+     "post_mean": 23.5,
+     "ratio_raw": 0.608,
+     "ratio_trend": 1.369
+    },
+    "2025": {
+     "baseline_mean": 29.0,
+     "post_mean": 25.25,
+     "ratio_raw": 0.871,
+     "ratio_trend": 2.34
+    },
+    "2026": {
+     "baseline_mean": 16.333,
+     "post_mean": 18.75,
+     "ratio_raw": 1.148,
+     "ratio_trend": 0.788
+    }
+   }
+  },
+  "onset": {
+   "from": 441.0,
+   "to": 226.0,
+   "weekly_factor": 0.716,
+   "R_implied": 0.67,
+   "national_start_estimate": 261
+  },
+  "rates": [
+   {
+    "geo": "Fortaleza",
+    "level": "capital",
+    "date": "2026-12-22",
+    "cases": 375,
+    "population": 2428708,
+    "per_100k": 15.44
+   },
+   {
+    "geo": "Rio de Janeiro",
+    "level": "capital",
+    "date": "2026-12-22",
+    "cases": 620,
+    "population": 6211223,
+    "per_100k": 9.98
+   },
+   {
+    "geo": "RJ",
+    "level": "state",
+    "date": "2026-12-22",
+    "cases": 894,
+    "population": 16055174,
+    "per_100k": 5.57
+   },
+   {
+    "geo": "CE",
+    "level": "state",
+    "date": "2026-12-22",
+    "cases": 486,
+    "population": 8794957,
+    "per_100k": 5.53
+   },
+   {
+    "geo": "São Paulo",
+    "level": "capital",
+    "date": "2026-12-22",
+    "cases": 628,
+    "population": 11451999,
+    "per_100k": 5.48
+   },
+   {
+    "geo": "Brasília",
+    "level": "capital",
+    "date": "2026-12-22",
+    "cases": 149,
+    "population": 2817381,
+    "per_100k": 5.29
+   },
+   {
+    "geo": "DF",
+    "level": "state",
+    "date": "2026-11-30",
+    "cases": 87,
+    "population": 2817381,
+    "per_100k": 3.09
+   },
+   {
+    "geo": "SP",
+    "level": "state",
+    "date": "2026-12-22",
+    "cases": 1024,
+    "population": 44411238,
+    "per_100k": 2.31
+   },
+   {
+    "geo": "BR",
+    "level": "country",
+    "date": "2026-12-22",
+    "cases": 3379,
+    "population": 203080756,
+    "per_100k": 1.66
+   },
+   {
+    "geo": "MG",
+    "level": "state",
+    "date": "2026-11-30",
+    "cases": 91,
+    "population": 20539989,
+    "per_100k": 0.44
+   }
+  ],
+  "vaccine": [
+   {
+    "uf": "RJ",
+    "doses_2026": 10441,
+    "cases_2026": 894,
+    "doses_per_case": 11.7,
+    "doses_per_100k": 65.03
+   },
+   {
+    "uf": "SP",
+    "doses_2026": 3351,
+    "cases_2026": 1024,
+    "doses_per_case": 3.3,
+    "doses_per_100k": 7.55
+   },
+   {
+    "uf": "CE",
+    "doses_2026": 1406,
+    "cases_2026": 486,
+    "doses_per_case": 2.9,
+    "doses_per_100k": 15.99
+   }
+  ],
+  "deadlines": {
+   "one_dose_by": "2027-01-22",
+   "two_doses_second_by": "2027-01-22",
+   "two_doses_first_by": "2026-12-25"
+  },
+  "doses": {
+   "distributed_since_2023": 107185,
+   "applied_since_2023": 72150,
+   "new_lot_dec_2026": 125000
+  },
+  "ve": {
+   "one_dose": 0.75,
+   "two_doses": 0.83
+  },
+  "scenarios": {
+   "queda_carnaval1": {
+    "R": 0.8,
+    "event_multiplier": 1.0,
+    "total": 1498
+   },
+   "queda_carnaval1.5": {
+    "R": 0.8,
+    "event_multiplier": 1.5,
+    "total": 1593
+   },
+   "plato_carnaval1": {
+    "R": 1.0,
+    "event_multiplier": 1.0,
+    "total": 4698
+   },
+   "plato_carnaval1.5": {
+    "R": 1.0,
+    "event_multiplier": 1.5,
+    "total": 5742
+   },
+   "repique_carnaval1": {
+    "R": 1.2,
+    "event_multiplier": 1.0,
+    "total": 22424
+   },
+   "repique_carnaval1.5": {
+    "R": 1.2,
+    "event_multiplier": 1.5,
+    "total": 30827
+   }
+  },
+  "serial_interval_days": 8.5
+ },
+ "weekly": [
+  {
+   "week": "2022-05-09",
+   "cases": 1
+  },
+  {
+   "week": "2022-05-16",
+   "cases": 1
+  },
+  {
+   "week": "2022-05-23",
+   "cases": 2
+  },
+  {
+   "week": "2022-05-30",
+   "cases": 7
+  },
+  {
+   "week": "2022-06-06",
+   "cases": 12
+  },
+  {
+   "week": "2022-06-13",
+   "cases": 34
+  },
+  {
+   "week": "2022-06-20",
+   "cases": 99
+  },
+  {
+   "week": "2022-06-27",
+   "cases": 203
+  },
+  {
+   "week": "2022-07-04",
+   "cases": 333
+  },
+  {
+   "week": "2022-07-11",
+   "cases": 532
+  },
+  {
+   "week": "2022-07-18",
+   "cases": 797
+  },
+  {
+   "week": "2022-07-25",
+   "cases": 917
+  },
+  {
+   "week": "2022-08-01",
+   "cases": 1007
+  },
+  {
+   "week": "2022-08-08",
+   "cases": 921
+  },
+  {
+   "week": "2022-08-15",
+   "cases": 868
+  },
+  {
+   "week": "2022-08-22",
+   "cases": 714
+  },
+  {
+   "week": "2022-08-29",
+   "cases": 656
+  },
+  {
+   "week": "2022-09-05",
+   "cases": 610
+  },
+  {
+   "week": "2022-09-12",
+   "cases": 535
+  },
+  {
+   "week": "2022-09-19",
+   "cases": 460
+  },
+  {
+   "week": "2022-09-26",
+   "cases": 340
+  },
+  {
+   "week": "2022-10-03",
+   "cases": 293
+  },
+  {
+   "week": "2022-10-10",
+   "cases": 250
+  },
+  {
+   "week": "2022-10-17",
+   "cases": 206
+  },
+  {
+   "week": "2022-10-24",
+   "cases": 173
+  },
+  {
+   "week": "2022-10-31",
+   "cases": 154
+  },
+  {
+   "week": "2022-11-07",
+   "cases": 126
+  },
+  {
+   "week": "2022-11-14",
+   "cases": 135
+  },
+  {
+   "week": "2022-11-21",
+   "cases": 116
+  },
+  {
+   "week": "2022-11-28",
+   "cases": 78
+  },
+  {
+   "week": "2022-12-05",
+   "cases": 96
+  },
+  {
+   "week": "2022-12-12",
+   "cases": 65
+  },
+  {
+   "week": "2022-12-19",
+   "cases": 56
+  },
+  {
+   "week": "2022-12-26",
+   "cases": 40
+  },
+  {
+   "week": "2023-01-02",
+   "cases": 62
+  },
+  {
+   "week": "2023-01-09",
+   "cases": 37
+  },
+  {
+   "week": "2023-01-16",
+   "cases": 33
+  },
+  {
+   "week": "2023-01-23",
+   "cases": 24
+  },
+  {
+   "week": "2023-01-30",
+   "cases": 19
+  },
+  {
+   "week": "2023-02-06",
+   "cases": 13
+  },
+  {
+   "week": "2023-02-13",
+   "cases": 8
+  },
+  {
+   "week": "2023-02-20",
+   "cases": 12
+  },
+  {
+   "week": "2023-02-27",
+   "cases": 13
+  },
+  {
+   "week": "2023-03-06",
+   "cases": 11
+  },
+  {
+   "week": "2023-03-13",
+   "cases": 12
+  },
+  {
+   "week": "2023-03-20",
+   "cases": 10
+  },
+  {
+   "week": "2023-03-27",
+   "cases": 4
+  },
+  {
+   "week": "2023-04-03",
+   "cases": 2
+  },
+  {
+   "week": "2023-04-10",
+   "cases": 3
+  },
+  {
+   "week": "2023-04-17",
+   "cases": 15
+  },
+  {
+   "week": "2023-04-24",
+   "cases": 6
+  },
+  {
+   "week": "2023-05-01",
+   "cases": 9
+  },
+  {
+   "week": "2023-05-08",
+   "cases": 6
+  },
+  {
+   "week": "2023-05-15",
+   "cases": 3
+  },
+  {
+   "week": "2023-05-22",
+   "cases": 4
+  },
+  {
+   "week": "2023-05-29",
+   "cases": 6
+  },
+  {
+   "week": "2023-06-05",
+   "cases": 6
+  },
+  {
+   "week": "2023-06-12",
+   "cases": 4
+  },
+  {
+   "week": "2023-06-19",
+   "cases": 3
+  },
+  {
+   "week": "2023-06-26",
+   "cases": 8
+  },
+  {
+   "week": "2023-07-03",
+   "cases": 3
+  },
+  {
+   "week": "2023-07-10",
+   "cases": 15
+  },
+  {
+   "week": "2023-07-17",
+   "cases": 11
+  },
+  {
+   "week": "2023-07-24",
+   "cases": 8
+  },
+  {
+   "week": "2023-07-31",
+   "cases": 13
+  },
+  {
+   "week": "2023-08-07",
+   "cases": 9
+  },
+  {
+   "week": "2023-08-14",
+   "cases": 6
+  },
+  {
+   "week": "2023-08-21",
+   "cases": 10
+  },
+  {
+   "week": "2023-08-28",
+   "cases": 12
+  },
+  {
+   "week": "2023-09-04",
+   "cases": 13
+  },
+  {
+   "week": "2023-09-11",
+   "cases": 14
+  },
+  {
+   "week": "2023-09-18",
+   "cases": 14
+  },
+  {
+   "week": "2023-09-25",
+   "cases": 14
+  },
+  {
+   "week": "2023-10-02",
+   "cases": 15
+  },
+  {
+   "week": "2023-10-09",
+   "cases": 35
+  },
+  {
+   "week": "2023-10-16",
+   "cases": 27
+  },
+  {
+   "week": "2023-10-23",
+   "cases": 29
+  },
+  {
+   "week": "2023-10-30",
+   "cases": 33
+  },
+  {
+   "week": "2023-11-06",
+   "cases": 19
+  },
+  {
+   "week": "2023-11-13",
+   "cases": 28
+  },
+  {
+   "week": "2023-11-20",
+   "cases": 28
+  },
+  {
+   "week": "2023-11-27",
+   "cases": 17
+  },
+  {
+   "week": "2023-12-04",
+   "cases": 25
+  },
+  {
+   "week": "2023-12-11",
+   "cases": 24
+  },
+  {
+   "week": "2023-12-18",
+   "cases": 25
+  },
+  {
+   "week": "2023-12-25",
+   "cases": 32
+  },
+  {
+   "week": "2024-01-01",
+   "cases": 51
+  },
+  {
+   "week": "2024-01-08",
+   "cases": 43
+  },
+  {
+   "week": "2024-01-15",
+   "cases": 41
+  },
+  {
+   "week": "2024-01-22",
+   "cases": 35
+  },
+  {
+   "week": "2024-01-29",
+   "cases": 35
+  },
+  {
+   "week": "2024-02-05",
+   "cases": 27
+  },
+  {
+   "week": "2024-02-12",
+   "cases": 35
+  },
+  {
+   "week": "2024-02-19",
+   "cases": 37
+  },
+  {
+   "week": "2024-02-26",
+   "cases": 26
+  },
+  {
+   "week": "2024-03-04",
+   "cases": 20
+  },
+  {
+   "week": "2024-03-11",
+   "cases": 24
+  },
+  {
+   "week": "2024-03-18",
+   "cases": 24
+  },
+  {
+   "week": "2024-03-25",
+   "cases": 21
+  },
+  {
+   "week": "2024-04-01",
+   "cases": 25
+  },
+  {
+   "week": "2024-04-08",
+   "cases": 16
+  },
+  {
+   "week": "2024-04-15",
+   "cases": 12
+  },
+  {
+   "week": "2024-04-22",
+   "cases": 20
+  },
+  {
+   "week": "2024-04-29",
+   "cases": 18
+  },
+  {
+   "week": "2024-05-06",
+   "cases": 15
+  },
+  {
+   "week": "2024-05-13",
+   "cases": 18
+  },
+  {
+   "week": "2024-05-20",
+   "cases": 6
+  },
+  {
+   "week": "2024-05-27",
+   "cases": 18
+  },
+  {
+   "week": "2024-06-03",
+   "cases": 8
+  },
+  {
+   "week": "2024-06-10",
+   "cases": 9
+  },
+  {
+   "week": "2024-06-17",
+   "cases": 8
+  },
+  {
+   "week": "2024-06-24",
+   "cases": 13
+  },
+  {
+   "week": "2024-07-01",
+   "cases": 14
+  },
+  {
+   "week": "2024-07-08",
+   "cases": 25
+  },
+  {
+   "week": "2024-07-15",
+   "cases": 26
+  },
+  {
+   "week": "2024-07-22",
+   "cases": 33
+  },
+  {
+   "week": "2024-07-29",
+   "cases": 36
+  },
+  {
+   "week": "2024-08-05",
+   "cases": 57
+  },
+  {
+   "week": "2024-08-12",
+   "cases": 67
+  },
+  {
+   "week": "2024-08-19",
+   "cases": 92
+  },
+  {
+   "week": "2024-08-26",
+   "cases": 86
+  },
+  {
+   "week": "2024-09-02",
+   "cases": 84
+  },
+  {
+   "week": "2024-09-09",
+   "cases": 73
+  },
+  {
+   "week": "2024-09-16",
+   "cases": 56
+  },
+  {
+   "week": "2024-09-23",
+   "cases": 67
+  },
+  {
+   "week": "2024-09-30",
+   "cases": 87
+  },
+  {
+   "week": "2024-10-07",
+   "cases": 77
+  },
+  {
+   "week": "2024-10-14",
+   "cases": 62
+  },
+  {
+   "week": "2024-10-21",
+   "cases": 76
+  },
+  {
+   "week": "2024-10-28",
+   "cases": 67
+  },
+  {
+   "week": "2024-11-04",
+   "cases": 70
+  },
+  {
+   "week": "2024-11-11",
+   "cases": 42
+  },
+  {
+   "week": "2024-11-18",
+   "cases": 58
+  },
+  {
+   "week": "2024-11-25",
+   "cases": 53
+  },
+  {
+   "week": "2024-12-02",
+   "cases": 39
+  },
+  {
+   "week": "2024-12-09",
+   "cases": 39
+  },
+  {
+   "week": "2024-12-16",
+   "cases": 22
+  },
+  {
+   "week": "2024-12-23",
+   "cases": 23
+  },
+  {
+   "week": "2024-12-30",
+   "cases": 37
+  },
+  {
+   "week": "2025-01-06",
+   "cases": 21
+  },
+  {
+   "week": "2025-01-13",
+   "cases": 32
+  },
+  {
+   "week": "2025-01-20",
+   "cases": 48
+  },
+  {
+   "week": "2025-01-27",
+   "cases": 32
+  },
+  {
+   "week": "2025-02-03",
+   "cases": 26
+  },
+  {
+   "week": "2025-02-10",
+   "cases": 21
+  },
+  {
+   "week": "2025-02-17",
+   "cases": 23
+  },
+  {
+   "week": "2025-02-24",
+   "cases": 24
+  },
+  {
+   "week": "2025-03-03",
+   "cases": 41
+  },
+  {
+   "week": "2025-03-10",
+   "cases": 38
+  },
+  {
+   "week": "2025-03-17",
+   "cases": 28
+  },
+  {
+   "week": "2025-03-24",
+   "cases": 25
+  },
+  {
+   "week": "2025-03-31",
+   "cases": 20
+  },
+  {
+   "week": "2025-04-07",
+   "cases": 28
+  },
+  {
+   "week": "2025-04-14",
+   "cases": 23
+  },
+  {
+   "week": "2025-04-21",
+   "cases": 20
+  },
+  {
+   "week": "2025-04-28",
+   "cases": 36
+  },
+  {
+   "week": "2025-05-05",
+   "cases": 32
+  },
+  {
+   "week": "2025-05-12",
+   "cases": 21
+  },
+  {
+   "week": "2025-05-19",
+   "cases": 19
+  },
+  {
+   "week": "2025-05-26",
+   "cases": 19
+  },
+  {
+   "week": "2025-06-02",
+   "cases": 24
+  },
+  {
+   "week": "2025-06-09",
+   "cases": 9
+  },
+  {
+   "week": "2025-06-16",
+   "cases": 21
+  },
+  {
+   "week": "2025-06-23",
+   "cases": 19
+  },
+  {
+   "week": "2025-06-30",
+   "cases": 21
+  },
+  {
+   "week": "2025-07-07",
+   "cases": 21
+  },
+  {
+   "week": "2025-07-14",
+   "cases": 22
+  },
+  {
+   "week": "2025-07-21",
+   "cases": 20
+  },
+  {
+   "week": "2025-07-28",
+   "cases": 15
+  },
+  {
+   "week": "2025-08-04",
+   "cases": 29
+  },
+  {
+   "week": "2025-08-11",
+   "cases": 24
+  },
+  {
+   "week": "2025-08-18",
+   "cases": 15
+  },
+  {
+   "week": "2025-08-25",
+   "cases": 17
+  },
+  {
+   "week": "2025-09-01",
+   "cases": 17
+  },
+  {
+   "week": "2025-09-08",
+   "cases": 20
+  },
+  {
+   "week": "2025-09-15",
+   "cases": 18
+  },
+  {
+   "week": "2025-09-22",
+   "cases": 12
+  },
+  {
+   "week": "2025-09-29",
+   "cases": 16
+  },
+  {
+   "week": "2025-10-06",
+   "cases": 6
+  },
+  {
+   "week": "2025-10-13",
+   "cases": 8
+  },
+  {
+   "week": "2025-10-20",
+   "cases": 10
+  },
+  {
+   "week": "2025-10-27",
+   "cases": 16
+  },
+  {
+   "week": "2025-11-03",
+   "cases": 9
+  },
+  {
+   "week": "2025-11-10",
+   "cases": 11
+  },
+  {
+   "week": "2025-11-17",
+   "cases": 8
+  },
+  {
+   "week": "2025-11-24",
+   "cases": 13
+  },
+  {
+   "week": "2025-12-01",
+   "cases": 19
+  },
+  {
+   "week": "2025-12-08",
+   "cases": 17
+  },
+  {
+   "week": "2025-12-15",
+   "cases": 9
+  },
+  {
+   "week": "2025-12-22",
+   "cases": 18
+  },
+  {
+   "week": "2025-12-29",
+   "cases": 20
+  },
+  {
+   "week": "2026-01-05",
+   "cases": 18
+  },
+  {
+   "week": "2026-01-12",
+   "cases": 12
+  },
+  {
+   "week": "2026-01-19",
+   "cases": 15
+  },
+  {
+   "week": "2026-01-26",
+   "cases": 14
+  },
+  {
+   "week": "2026-02-02",
+   "cases": 17
+  },
+  {
+   "week": "2026-02-09",
+   "cases": 22
+  },
+  {
+   "week": "2026-02-16",
+   "cases": 16
+  },
+  {
+   "week": "2026-02-23",
+   "cases": 37
+  },
+  {
+   "week": "2026-03-02",
+   "cases": 21
+  },
+  {
+   "week": "2026-03-09",
+   "cases": 18
+  },
+  {
+   "week": "2026-03-16",
+   "cases": 15
+  },
+  {
+   "week": "2026-03-23",
+   "cases": 21
+  },
+  {
+   "week": "2026-03-30",
+   "cases": 16
+  },
+  {
+   "week": "2026-04-06",
+   "cases": 19
+  },
+  {
+   "week": "2026-04-13",
+   "cases": 10
+  },
+  {
+   "week": "2026-04-20",
+   "cases": 12
+  },
+  {
+   "week": "2026-04-27",
+   "cases": 12
+  },
+  {
+   "week": "2026-05-04",
+   "cases": 13
+  },
+  {
+   "week": "2026-05-11",
+   "cases": 18
+  },
+  {
+   "week": "2026-05-18",
+   "cases": 12
+  },
+  {
+   "week": "2026-05-25",
+   "cases": 13
+  },
+  {
+   "week": "2026-06-01",
+   "cases": 4
+  },
+  {
+   "week": "2026-06-08",
+   "cases": 5
+  },
+  {
+   "week": "2026-06-15",
+   "cases": 12
+  },
+  {
+   "week": "2026-06-22",
+   "cases": 7
+  },
+  {
+   "week": "2026-06-29",
+   "cases": 8
+  },
+  {
+   "week": "2026-07-06",
+   "cases": 2
+  },
+  {
+   "week": "2026-07-13",
+   "cases": 10
+  },
+  {
+   "week": "2026-07-20",
+   "cases": 8
+  },
+  {
+   "week": "2026-07-27",
+   "cases": 8
+  },
+  {
+   "week": "2026-08-03",
+   "cases": 11
+  },
+  {
+   "week": "2026-08-10",
+   "cases": 11
+  },
+  {
+   "week": "2026-08-17",
+   "cases": 15
+  },
+  {
+   "week": "2026-08-24",
+   "cases": 12
+  },
+  {
+   "week": "2026-08-31",
+   "cases": 7
+  },
+  {
+   "week": "2026-09-07",
+   "cases": 16
+  },
+  {
+   "week": "2026-09-14",
+   "cases": 17
+  },
+  {
+   "week": "2026-09-21",
+   "cases": 28
+  },
+  {
+   "week": "2026-09-28",
+   "cases": 38
+  },
+  {
+   "week": "2026-10-05",
+   "cases": 44
+  },
+  {
+   "week": "2026-10-12",
+   "cases": 60
+  },
+  {
+   "week": "2026-10-19",
+   "cases": 85
+  },
+  {
+   "week": "2026-10-26",
+   "cases": 108
+  }
+ ],
+ "cumulative": {
+  "BR": [
+   {
+    "date": "2026-11-12",
+    "value": 1023,
+    "per_day": null
+   },
+   {
+    "date": "2026-11-24",
+    "value": 1429,
+    "per_day": 33.8
+   },
+   {
+    "date": "2026-11-30",
+    "value": 1976,
+    "per_day": 91.2
+   },
+   {
+    "date": "2026-12-16",
+    "value": 2932,
+    "per_day": 59.8
+   },
+   {
+    "date": "2026-12-22",
+    "value": 3379,
+    "per_day": 74.5
+   }
+  ],
+  "SP": [
+   {
+    "date": "2026-02-21",
+    "value": 44,
+    "per_day": null
+   },
+   {
+    "date": "2026-11-12",
+    "value": 388,
+    "per_day": 1.3
+   },
+   {
+    "date": "2026-11-24",
+    "value": 520,
+    "per_day": 11.0
+   },
+   {
+    "date": "2026-11-30",
+    "value": 695,
+    "per_day": 29.2
+   },
+   {
+    "date": "2026-12-09",
+    "value": 825,
+    "per_day": 14.4
+   },
+   {
+    "date": "2026-12-15",
+    "value": 897,
+    "per_day": 12.0
+   },
+   {
+    "date": "2026-12-16",
+    "value": 932,
+    "per_day": 35.0
+   },
+   {
+    "date": "2026-12-18",
+    "value": 993,
+    "per_day": 30.5
+   },
+   {
+    "date": "2026-12-22",
+    "value": 1024,
+    "per_day": 7.8
+   }
+  ],
+  "RJ": [
+   {
+    "date": "2026-11-12",
+    "value": 390,
+    "per_day": null
+   },
+   {
+    "date": "2026-11-24",
+    "value": 427,
+    "per_day": 3.1
+   },
+   {
+    "date": "2026-11-30",
+    "value": 622,
+    "per_day": 32.5
+   },
+   {
+    "date": "2026-12-08",
+    "value": 694,
+    "per_day": 9.0
+   },
+   {
+    "date": "2026-12-15",
+    "value": 769,
+    "per_day": 10.7
+   },
+   {
+    "date": "2026-12-22",
+    "value": 894,
+    "per_day": 17.9
+   }
+  ],
+  "CE": [
+   {
+    "date": "2026-11-24",
+    "value": 184,
+    "per_day": null
+   },
+   {
+    "date": "2026-11-30",
+    "value": 285,
+    "per_day": 16.8
+   },
+   {
+    "date": "2026-12-22",
+    "value": 486,
+    "per_day": 9.1
+   }
+  ]
+ },
+ "sp_regions": [
+  {
+   "region": "Centro",
+   "cases_2025": 76,
+   "cases_2022_2025": 1172
+  },
+  {
+   "region": "Sudeste",
+   "cases_2025": 59,
+   "cases_2022_2025": 915
+  },
+  {
+   "region": "Sul",
+   "cases_2025": 38,
+   "cases_2022_2025": 537
+  },
+  {
+   "region": "Oeste",
+   "cases_2025": 37,
+   "cases_2022_2025": 534
+  },
+  {
+   "region": "Norte",
+   "cases_2025": 24,
+   "cases_2022_2025": 520
+  },
+  {
+   "region": "Leste",
+   "cases_2025": 19,
+   "cases_2022_2025": 354
+  }
+ ],
+ "scenarios": {
+  "queda_carnaval1": {
+   "R": 0.8,
+   "event_multiplier": 1.0,
+   "rows": [
+    {
+     "week": "2026-12-07",
+     "cases": 261,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2026-12-14",
+     "cases": 217.2,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2026-12-21",
+     "cases": 180.7,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2026-12-28",
+     "cases": 150.4,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-01-04",
+     "cases": 125.1,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-01-11",
+     "cases": 104.1,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-01-18",
+     "cases": 86.7,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-01-25",
+     "cases": 72.1,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-02-01",
+     "cases": 60.0,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-02-08",
+     "cases": 49.9,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-02-15",
+     "cases": 41.5,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-02-22",
+     "cases": 34.6,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-01",
+     "cases": 28.8,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-08",
+     "cases": 23.9,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-15",
+     "cases": 19.9,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-22",
+     "cases": 16.6,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-29",
+     "cases": 13.8,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-04-05",
+     "cases": 11.5,
+     "R_eff": 0.8
+    }
+   ],
+   "total": 1498
+  },
+  "queda_carnaval1.5": {
+   "R": 0.8,
+   "event_multiplier": 1.5,
+   "rows": [
+    {
+     "week": "2026-12-07",
+     "cases": 261,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2026-12-14",
+     "cases": 217.2,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2026-12-21",
+     "cases": 180.7,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2026-12-28",
+     "cases": 150.4,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-01-04",
+     "cases": 125.1,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-01-11",
+     "cases": 104.1,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-01-18",
+     "cases": 86.7,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-01-25",
+     "cases": 72.1,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-02-01",
+     "cases": 60.0,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-02-08",
+     "cases": 49.9,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-02-15",
+     "cases": 62.3,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-02-22",
+     "cases": 51.9,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-01",
+     "cases": 43.2,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-08",
+     "cases": 35.9,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-15",
+     "cases": 29.9,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-22",
+     "cases": 24.9,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-03-29",
+     "cases": 20.7,
+     "R_eff": 0.8
+    },
+    {
+     "week": "2027-04-05",
+     "cases": 17.2,
+     "R_eff": 0.8
+    }
+   ],
+   "total": 1593
+  },
+  "plato_carnaval1": {
+   "R": 1.0,
+   "event_multiplier": 1.0,
+   "rows": [
+    {
+     "week": "2026-12-07",
+     "cases": 261,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2026-12-14",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2026-12-21",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2026-12-28",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-01-04",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-01-11",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-01-18",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-01-25",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-02-01",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-02-08",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-02-15",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-02-22",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-01",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-08",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-15",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-22",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-29",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-04-05",
+     "cases": 261.0,
+     "R_eff": 1.0
+    }
+   ],
+   "total": 4698
+  },
+  "plato_carnaval1.5": {
+   "R": 1.0,
+   "event_multiplier": 1.5,
+   "rows": [
+    {
+     "week": "2026-12-07",
+     "cases": 261,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2026-12-14",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2026-12-21",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2026-12-28",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-01-04",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-01-11",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-01-18",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-01-25",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-02-01",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-02-08",
+     "cases": 261.0,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-02-15",
+     "cases": 391.5,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-02-22",
+     "cases": 391.5,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-01",
+     "cases": 391.5,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-08",
+     "cases": 391.5,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-15",
+     "cases": 391.5,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-22",
+     "cases": 391.5,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-03-29",
+     "cases": 391.5,
+     "R_eff": 1.0
+    },
+    {
+     "week": "2027-04-05",
+     "cases": 391.5,
+     "R_eff": 1.0
+    }
+   ],
+   "total": 5742
+  },
+  "repique_carnaval1": {
+   "R": 1.2,
+   "event_multiplier": 1.0,
+   "rows": [
+    {
+     "week": "2026-12-07",
+     "cases": 261,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2026-12-14",
+     "cases": 303.3,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2026-12-21",
+     "cases": 352.4,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2026-12-28",
+     "cases": 409.5,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-01-04",
+     "cases": 475.9,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-01-11",
+     "cases": 552.9,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-01-18",
+     "cases": 642.5,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-01-25",
+     "cases": 746.6,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-02-01",
+     "cases": 867.6,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-02-08",
+     "cases": 1008.1,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-02-15",
+     "cases": 1171.4,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-02-22",
+     "cases": 1361.2,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-01",
+     "cases": 1581.7,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-08",
+     "cases": 1838.0,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-15",
+     "cases": 2135.8,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-22",
+     "cases": 2481.8,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-29",
+     "cases": 2883.8,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-04-05",
+     "cases": 3351.0,
+     "R_eff": 1.2
+    }
+   ],
+   "total": 22424
+  },
+  "repique_carnaval1.5": {
+   "R": 1.2,
+   "event_multiplier": 1.5,
+   "rows": [
+    {
+     "week": "2026-12-07",
+     "cases": 261,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2026-12-14",
+     "cases": 303.3,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2026-12-21",
+     "cases": 352.4,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2026-12-28",
+     "cases": 409.5,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-01-04",
+     "cases": 475.9,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-01-11",
+     "cases": 552.9,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-01-18",
+     "cases": 642.5,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-01-25",
+     "cases": 746.6,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-02-01",
+     "cases": 867.6,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-02-08",
+     "cases": 1008.1,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-02-15",
+     "cases": 1757.2,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-02-22",
+     "cases": 2041.8,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-01",
+     "cases": 2372.6,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-08",
+     "cases": 2757.0,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-15",
+     "cases": 3203.6,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-22",
+     "cases": 3722.7,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-03-29",
+     "cases": 4325.7,
+     "R_eff": 1.2
+    },
+    {
+     "week": "2027-04-05",
+     "cases": 5026.5,
+     "R_eff": 1.2
+    }
+   ],
+   "total": 30827
+  }
+ },
+ "scenario_start": "2026-12-07",
+ "carnivals": {
+  "2023": "2023-02-21",
+  "2024": "2024-02-13",
+  "2025": "2025-03-04",
+  "2026": "2026-02-17",
+  "2027": "2027-02-09"
+ },
+ "sources": [
+  [
+   "Ministério da Saúde (boletim preliminar 22/12)",
+   "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/mpox-ministerio-da-saude-reforca-prevencao-e-assistencia-para-festas-de-fim-de-ano-e-carnaval"
+  ],
+  [
+   "Ministério da Saúde (dados até 30/11)",
+   "https://globalriskatlas.com/en/increase-in-mpox-cases-in-brazil-and-detection-of-local-transmission-of-clade-ib-in-rio-de-janeiro/"
+  ],
+  [
+   "Ministério da Saúde via Agência Brasil",
+   "https://agenciabrasil.ebc.com.br/saude/noticia/2026-12/sao-paulo-confirma-segunda-morte-por-mpox-em-2026"
+  ],
+  [
+   "Ministério da Saúde via IstoÉ",
+   "https://istoe.com.br/sao-paulo-distribui-2800-frascos-vacina-mpox"
+  ],
+  [
+   "Ministério da Saúde: CE+DF+MG+RJ+SP by symptom onset 06-12/12",
+   "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/mpox-ministerio-da-saude-reforca-prevencao-e-assistencia-para-festas-de-fim-de-ano-e-carnaval"
+  ],
+  [
+   "Ministério da Saúde: CE+DF+MG+RJ+SP by symptom onset 22-28/11",
+   "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/mpox-ministerio-da-saude-reforca-prevencao-e-assistencia-para-festas-de-fim-de-ano-e-carnaval"
+  ],
+  [
+   "Painel Mpox / Ministério da Saúde (consulta 24/11)",
+   "https://www.grupomedcof.com.br/blog/casos-de-mpox/"
+  ],
+  [
+   "Painel Mpox / Ministério da Saúde via Agência Brasil",
+   "https://agenciabrasil.ebc.com.br/saude/noticia/2026-11/casos-de-mpox-ultrapassam-mil-em-2026-e-se-concentram-em-seis-estados"
+  ],
+  [
+   "Painel SES-RJ via Folha/Agência Aids",
+   "https://agenciaaids.com.br/noticias/folha-de-s-paulo-informa-casos-confirmados-de-mpox-no-brasil-mais-que-dobram-em-2026/"
+  ],
+  [
+   "SES-RJ via imprensa",
+   "https://viva.com.br/saude-e-bem-estar/sao-paulo-confirma-primeira-morte-por-mpox-em-2026-entenda-o-caso.html"
+  ],
+  [
+   "SES-SP",
+   "https://rnews.com.br/mpox-sao-paulo-primeira-morte-897-casos/"
+  ],
+  [
+   "SES-SP via Folha/Agência Aids",
+   "https://agenciaaids.com.br/noticias/folha-de-s-paulo-informa-casos-confirmados-de-mpox-no-brasil-mais-que-dobram-em-2026/"
+  ],
+  [
+   "SES-SP via Metrópoles",
+   "https://www.metropoles.com/sao-paulo/estado-de-sao-paulo-confirma-segunda-morte-por-mpox-em-2026"
+  ],
+  [
+   "SES-SP via clipping CIEVS-SP (SE 7)",
+   "https://prefeitura.sp.gov.br/documents/d/saude/2026_clipping-07-15-a-21-de-fevereiro-pdf"
+  ]
+ ]
+}

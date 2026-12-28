@@ -1,0 +1,254 @@
+{
+ "generated": "2026-12-28",
+ "who_last_week": "2026-10-26",
+ "latest": {
+  "SP": {
+   "date": "2026-12-22",
+   "cases": 1024
+  },
+  "BR": {
+   "date": "2026-12-22",
+   "cases": 3379
+  },
+  "RJ": {
+   "date": "2026-12-22",
+   "cases": 894
+  },
+  "CE": {
+   "date": "2026-12-22",
+   "cases": 486
+  },
+  "MG": {
+   "date": "2026-11-30",
+   "cases": 91
+  },
+  "DF": {
+   "date": "2026-11-30",
+   "cases": 87
+  },
+  "São Paulo": {
+   "date": "2026-12-22",
+   "cases": 628
+  },
+  "Rio de Janeiro": {
+   "date": "2026-12-22",
+   "cases": 620
+  },
+  "Fortaleza": {
+   "date": "2026-12-22",
+   "cases": 375
+  },
+  "Brasília": {
+   "date": "2026-12-22",
+   "cases": 149
+  }
+ },
+ "deaths_2026": 5,
+ "hospitalizations_2026": 351,
+ "profile": {
+  "male_share": 0.943,
+  "age_30_39_share": 0.448,
+  "hiv_share": 0.33,
+  "hospitalized_share": 0.104,
+  "icu_share": 0.016
+ },
+ "surge": {
+  "weeks": 8,
+  "growth_per_week": 0.328,
+  "doubling_weeks": 2.442,
+  "R_implied": 1.412
+ },
+ "carnival": {
+  "real_mean_ratio": 0.7601466410032877,
+  "placebo_median": 0.8306190025679145,
+  "placebo_p10": 0.6140278917145201,
+  "placebo_p90": 2.3365268253327955,
+  "p_value": 0.8758,
+  "n_placebo": 66,
+  "by_year": {
+   "2023": {
+    "baseline_mean": 22.333,
+    "post_mean": 9.25,
+    "ratio_raw": 0.414,
+    "ratio_trend": 4.831
+   },
+   "2024": {
+    "baseline_mean": 38.667,
+    "post_mean": 23.5,
+    "ratio_raw": 0.608,
+    "ratio_trend": 1.369
+   },
+   "2025": {
+    "baseline_mean": 29.0,
+    "post_mean": 25.25,
+    "ratio_raw": 0.871,
+    "ratio_trend": 2.34
+   },
+   "2026": {
+    "baseline_mean": 16.333,
+    "post_mean": 18.75,
+    "ratio_raw": 1.148,
+    "ratio_trend": 0.788
+   }
+  }
+ },
+ "onset": {
+  "from": 441.0,
+  "to": 226.0,
+  "weekly_factor": 0.716,
+  "R_implied": 0.67,
+  "national_start_estimate": 261
+ },
+ "rates": [
+  {
+   "geo": "Fortaleza",
+   "level": "capital",
+   "date": "2026-12-22",
+   "cases": 375,
+   "population": 2428708,
+   "per_100k": 15.44
+  },
+  {
+   "geo": "Rio de Janeiro",
+   "level": "capital",
+   "date": "2026-12-22",
+   "cases": 620,
+   "population": 6211223,
+   "per_100k": 9.98
+  },
+  {
+   "geo": "RJ",
+   "level": "state",
+   "date": "2026-12-22",
+   "cases": 894,
+   "population": 16055174,
+   "per_100k": 5.57
+  },
+  {
+   "geo": "CE",
+   "level": "state",
+   "date": "2026-12-22",
+   "cases": 486,
+   "population": 8794957,
+   "per_100k": 5.53
+  },
+  {
+   "geo": "São Paulo",
+   "level": "capital",
+   "date": "2026-12-22",
+   "cases": 628,
+   "population": 11451999,
+   "per_100k": 5.48
+  },
+  {
+   "geo": "Brasília",
+   "level": "capital",
+   "date": "2026-12-22",
+   "cases": 149,
+   "population": 2817381,
+   "per_100k": 5.29
+  },
+  {
+   "geo": "DF",
+   "level": "state",
+   "date": "2026-11-30",
+   "cases": 87,
+   "population": 2817381,
+   "per_100k": 3.09
+  },
+  {
+   "geo": "SP",
+   "level": "state",
+   "date": "2026-12-22",
+   "cases": 1024,
+   "population": 44411238,
+   "per_100k": 2.31
+  },
+  {
+   "geo": "BR",
+   "level": "country",
+   "date": "2026-12-22",
+   "cases": 3379,
+   "population": 203080756,
+   "per_100k": 1.66
+  },
+  {
+   "geo": "MG",
+   "level": "state",
+   "date": "2026-11-30",
+   "cases": 91,
+   "population": 20539989,
+   "per_100k": 0.44
+  }
+ ],
+ "vaccine": [
+  {
+   "uf": "RJ",
+   "doses_2026": 10441,
+   "cases_2026": 894,
+   "doses_per_case": 11.7,
+   "doses_per_100k": 65.03
+  },
+  {
+   "uf": "SP",
+   "doses_2026": 3351,
+   "cases_2026": 1024,
+   "doses_per_case": 3.3,
+   "doses_per_100k": 7.55
+  },
+  {
+   "uf": "CE",
+   "doses_2026": 1406,
+   "cases_2026": 486,
+   "doses_per_case": 2.9,
+   "doses_per_100k": 15.99
+  }
+ ],
+ "deadlines": {
+  "one_dose_by": "2027-01-22",
+  "two_doses_second_by": "2027-01-22",
+  "two_doses_first_by": "2026-12-25"
+ },
+ "doses": {
+  "distributed_since_2023": 107185,
+  "applied_since_2023": 72150,
+  "new_lot_dec_2026": 125000
+ },
+ "ve": {
+  "one_dose": 0.75,
+  "two_doses": 0.83
+ },
+ "scenarios": {
+  "queda_carnaval1": {
+   "R": 0.8,
+   "event_multiplier": 1.0,
+   "total": 1498
+  },
+  "queda_carnaval1.5": {
+   "R": 0.8,
+   "event_multiplier": 1.5,
+   "total": 1593
+  },
+  "plato_carnaval1": {
+   "R": 1.0,
+   "event_multiplier": 1.0,
+   "total": 4698
+  },
+  "plato_carnaval1.5": {
+   "R": 1.0,
+   "event_multiplier": 1.5,
+   "total": 5742
+  },
+  "repique_carnaval1": {
+   "R": 1.2,
+   "event_multiplier": 1.0,
+   "total": 22424
+  },
+  "repique_carnaval1.5": {
+   "R": 1.2,
+   "event_multiplier": 1.5,
+   "total": 30827
+  }
+ },
+ "serial_interval_days": 8.5
+}
