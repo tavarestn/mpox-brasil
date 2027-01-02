@@ -9,13 +9,13 @@
 <meta property="og:description" content="Painel aberto: onde estão os casos, se a curva virou, quanto a vacina pode mudar e o que fazer antes do Carnaval.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly-basic.min.js"></script>
 <style>
-:root{--ink:#14213d;--muted:#5c6b80;--bg:#f7f8fb;--card:#fff;--line:#e3e7ee;--accent:#0f766e;--accent2:#b45309;--warn:#b91c1c;--soft:#e6f4f1}
+:root{--ink:#111111;--muted:#8A8A8F;--bg:#FAFAF7;--card:#fff;--line:#D8D8D2;--accent:#3A3A3D;--accent2:#b45309;--warn:#b91c1c;--soft:#FAFAF7}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-header{background:linear-gradient(135deg,#0f3d3a,#0f766e);color:#fff;padding:40px 20px 34px}
+header{background:linear-gradient(135deg,#111111,#3A3A3D);color:#fff;padding:40px 20px 34px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}header .wrap{padding:0}
 h1{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.2;margin:.2em 0 .4em}h2{font-size:1.45rem;margin:0 0 .4em}h3{margin:.2em 0 .3em;font-size:1.08rem}
 .lead{font-size:1.08rem;max-width:760px;opacity:.95}.tag{display:inline-block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px}
-.lang{float:right}.lang button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:600}.lang button.on{background:#fff;color:#0f3d3a}
+.lang{float:right}.lang button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:600}.lang button.on{background:#fff;color:#111111}
 nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}nav.toc .wrap{display:flex;gap:16px;overflow-x:auto;padding:10px 20px;font-size:.92rem;white-space:nowrap}nav.toc a{color:var(--accent);text-decoration:none;font-weight:600}
 section{padding:34px 0;border-bottom:1px solid var(--line)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:22px}
@@ -29,7 +29,7 @@ section{padding:34px 0;border-bottom:1px solid var(--line)}
 .controls label{font-size:.9rem;font-weight:600;display:block}.controls output{font-weight:700;color:var(--accent)}input[type=range]{width:100%}
 .presets button{margin:4px 6px 4px 0;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}.presets button:hover{border-color:var(--accent)}
 .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}.out div{background:var(--soft);border-radius:10px;padding:10px}.out b{font-size:1.35rem;display:block}
-table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{background:#f1f4f8}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{background:#FAFAF7}
 .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.actions .card{margin:0}.num{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-weight:700;margin-right:6px;font-size:.9rem}
 .cal{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.cal input{padding:6px;border:1px solid var(--line);border-radius:6px}
 footer{padding:30px 0;font-size:.9rem;color:var(--muted)}a{color:var(--accent)}
@@ -43,7 +43,7 @@ footer{padding:30px 0;font-size:.9rem;color:var(--muted)}a{color:var(--accent)}
  <h1 data-i="title"></h1>
  <p class="lead" data-i="lead"></p>
  <div class="kpis" id="kpis"></div>
- <p class="note" style="color:#d6f3ee" data-i="updated"></p>
+ <p class="note" style="color:#D8D8D2" data-i="updated"></p>
 </div></header>
 <nav class="toc"><div class="wrap">
  <a href="#curva" data-i="nav1"></a><a href="#onde" data-i="nav2"></a><a href="#virou" data-i="nav3"></a><a href="#carnaval" data-i="nav4"></a><a href="#cenarios" data-i="nav5"></a><a href="#vacina" data-i="nav6"></a><a href="#plano" data-i="nav7"></a><a href="#comprovante" data-i="nav8"></a><a href="#metodo" data-i="nav9"></a>
@@ -227,7 +227,7 @@ const fdate=s=>{const d=new Date(s+'T12:00:00');return d.toLocaleDateString(L===
 function tr(k,vars){let s=T[L][k]||'';for(const v in (vars||{}))s=s.split('{'+v+'}').join(vars[v]);return s}
 function setLang(l){L=l;document.documentElement.lang=l==='pt'?'pt-BR':'en';document.getElementById('bpt').classList.toggle('on',l==='pt');document.getElementById('ben').classList.toggle('on',l==='en');render()}
 const cfg={displayModeBar:false,responsive:true};
-const lay=(o)=>Object.assign({margin:{l:55,r:15,t:30,b:45},font:{family:'system-ui,sans-serif',size:12,color:'#14213d'},paper_bgcolor:'#fff',plot_bgcolor:'#fff',hovermode:'x unified',legend:{orientation:'h',y:-0.2}},o);
+const lay=(o)=>Object.assign({margin:{l:55,r:15,t:30,b:45},font:{family:'system-ui,sans-serif',size:12,color:'#111111'},paper_bgcolor:'#fff',plot_bgcolor:'#fff',hovermode:'x unified',legend:{orientation:'h',y:-0.2}},o);
 
 function render(){
  const s=D.summary;
@@ -252,18 +252,18 @@ function charts(){
  const s=D.summary,w=D.weekly;
  const shapes=Object.values(D.carnivals).map(d=>({type:'line',x0:d,x1:d,yref:'paper',y0:0,y1:1,line:{color:'#b45309',width:1,dash:'dot'}}));
  const ann=Object.values(D.carnivals).map(d=>({x:d,yref:'paper',y:1.02,text:T[L].carn,showarrow:false,font:{size:10,color:'#b45309'}}));
- Plotly.react('c_weekly',[{x:w.map(r=>r.week),y:w.map(r=>r.cases),type:'scatter',mode:'lines',line:{color:'#0f766e',width:2},fill:'tozeroy',fillcolor:'rgba(15,118,110,.12)',name:T[L].axCases}],lay({shapes,annotations:ann,yaxis:{title:T[L].axCases,type:'log',dtick:1},showlegend:false}),cfg);
- const names={BR:'Brasil',SP:'SP',RJ:'RJ',CE:'CE'},cols={BR:'#14213d',SP:'#0f766e',RJ:'#b45309',CE:'#7c3aed'};
+ Plotly.react('c_weekly',[{x:w.map(r=>r.week),y:w.map(r=>r.cases),type:'scatter',mode:'lines',line:{color:'#3A3A3D',width:2},fill:'tozeroy',fillcolor:'rgba(15,118,110,.12)',name:T[L].axCases}],lay({shapes,annotations:ann,yaxis:{title:T[L].axCases,type:'log',dtick:1},showlegend:false}),cfg);
+ const names={BR:'Brasil',SP:'SP',RJ:'RJ',CE:'CE'},cols={BR:'#111111',SP:'#3A3A3D',RJ:'#b45309',CE:'#8A8A8F'};
  Plotly.react('c_cumul',Object.keys(D.cumulative).map(g=>({x:D.cumulative[g].map(r=>r.date),y:D.cumulative[g].map(r=>r.value),name:names[g],mode:'lines+markers',line:{color:cols[g]}})),lay({yaxis:{title:L==='pt'?'casos acumulados em 2026':'cumulative cases 2026'},xaxis:{range:['2026-11-05','2026-12-25']}}),cfg);
  const rs=s.rates.filter(r=>r.geo!=='BR').slice().reverse();
- Plotly.react('c_rates',[{type:'bar',orientation:'h',y:rs.map(r=>r.geo+(r.level==='capital'?(L==='pt'?' (capital)':' (city)'):'')),x:rs.map(r=>r.per_100k),marker:{color:rs.map(r=>r.level==='capital'?'#b45309':'#0f766e')},text:rs.map(r=>fmt(r.per_100k,1)),textposition:'outside',hovertemplate:'%{x} / 100k<extra></extra>'}],lay({margin:{l:130,r:30,t:20,b:40},xaxis:{title:L==='pt'?'casos por 100 mil':'cases per 100k'},hovermode:'closest'}),cfg);
+ Plotly.react('c_rates',[{type:'bar',orientation:'h',y:rs.map(r=>r.geo+(r.level==='capital'?(L==='pt'?' (capital)':' (city)'):'')),x:rs.map(r=>r.per_100k),marker:{color:rs.map(r=>r.level==='capital'?'#b45309':'#3A3A3D')},text:rs.map(r=>fmt(r.per_100k,1)),textposition:'outside',hovertemplate:'%{x} / 100k<extra></extra>'}],lay({margin:{l:130,r:30,t:20,b:40},xaxis:{title:L==='pt'?'casos por 100 mil':'cases per 100k'},hovermode:'closest'}),cfg);
  const sr=D.sp_regions;
- Plotly.react('c_spreg',[{type:'bar',x:sr.map(r=>r.region),y:sr.map(r=>r.cases_2025),name:'2025',marker:{color:'#0f766e'}},{type:'bar',x:sr.map(r=>r.region),y:sr.map(r=>r.cases_2022_2025),name:L==='pt'?'2022 a jan/2026':'2022 to Jan 2026',marker:{color:'#94a3b8'},yaxis:'y2'}],lay({barmode:'group',yaxis:{title:'2025'},yaxis2:{overlaying:'y',side:'right',title:'2022-2026',showgrid:false},hovermode:'x'}),cfg);
- Plotly.react('c_onset',[{type:'bar',x:[L==='pt'?'22-28/11':'22-28 Nov',L==='pt'?'6-12/12':'6-12 Dec'],y:[s.onset.from,s.onset.to],marker:{color:['#0f766e','#5eead4']},text:[s.onset.from,s.onset.to],textposition:'outside'}],lay({title:{text:L==='pt'?'CE+DF+MG+RJ+SP, por início de sintomas':'CE+DF+MG+RJ+SP, by symptom onset',font:{size:13}},yaxis:{title:T[L].axCases,range:[0,520]},hovermode:'closest'}),cfg);
+ Plotly.react('c_spreg',[{type:'bar',x:sr.map(r=>r.region),y:sr.map(r=>r.cases_2025),name:'2025',marker:{color:'#3A3A3D'}},{type:'bar',x:sr.map(r=>r.region),y:sr.map(r=>r.cases_2022_2025),name:L==='pt'?'2022 a jan/2026':'2022 to Jan 2026',marker:{color:'#8A8A8F'},yaxis:'y2'}],lay({barmode:'group',yaxis:{title:'2025'},yaxis2:{overlaying:'y',side:'right',title:'2022-2026',showgrid:false},hovermode:'x'}),cfg);
+ Plotly.react('c_onset',[{type:'bar',x:[L==='pt'?'22-28/11':'22-28 Nov',L==='pt'?'6-12/12':'6-12 Dec'],y:[s.onset.from,s.onset.to],marker:{color:['#3A3A3D','#8A8A8F']},text:[s.onset.from,s.onset.to],textposition:'outside'}],lay({title:{text:L==='pt'?'CE+DF+MG+RJ+SP, por início de sintomas':'CE+DF+MG+RJ+SP, by symptom onset',font:{size:13}},yaxis:{title:T[L].axCases,range:[0,520]},hovermode:'closest'}),cfg);
  const by=s.carnival.by_year,yrs=Object.keys(by);
- Plotly.react('c_carn',[{type:'bar',x:yrs,y:yrs.map(y=>by[y].ratio_raw),marker:{color:yrs.map(y=>by[y].ratio_raw>1?'#b45309':'#0f766e')},text:yrs.map(y=>fmt(by[y].ratio_raw,2)),textposition:'outside',name:T[L].carn}],lay({shapes:[{type:'rect',xref:'paper',x0:0,x1:1,y0:s.carnival.placebo_p10,y1:s.carnival.placebo_p90,fillcolor:"rgba(148,163,184,.25)",line:{width:0},layer:"below"},{type:'line',xref:'paper',x0:0,x1:1,y0:s.carnival.placebo_median,y1:s.carnival.placebo_median,line:{color:'#475569',dash:'dash'}},{type:'line',xref:'paper',x0:0,x1:1,y0:1,y1:1,line:{color:'#14213d',width:1}}],yaxis:{title:L==='pt'?'casos depois ÷ antes':'cases after ÷ before',range:[0,2.6]},showlegend:false,hovermode:'closest'}),cfg);
+ Plotly.react('c_carn',[{type:'bar',x:yrs,y:yrs.map(y=>by[y].ratio_raw),marker:{color:yrs.map(y=>by[y].ratio_raw>1?'#b45309':'#3A3A3D')},text:yrs.map(y=>fmt(by[y].ratio_raw,2)),textposition:'outside',name:T[L].carn}],lay({shapes:[{type:'rect',xref:'paper',x0:0,x1:1,y0:s.carnival.placebo_p10,y1:s.carnival.placebo_p90,fillcolor:"rgba(148,163,184,.25)",line:{width:0},layer:"below"},{type:'line',xref:'paper',x0:0,x1:1,y0:s.carnival.placebo_median,y1:s.carnival.placebo_median,line:{color:'#3A3A3D',dash:'dash'}},{type:'line',xref:'paper',x0:0,x1:1,y0:1,y1:1,line:{color:'#111111',width:1}}],yaxis:{title:L==='pt'?'casos depois ÷ antes':'cases after ÷ before',range:[0,2.6]},showlegend:false,hovermode:'closest'}),cfg);
  const v=s.vaccine;
- Plotly.react('c_vac',[{type:'bar',x:v.map(r=>r.uf),y:v.map(r=>r.doses_per_case),marker:{color:v.map(r=>r.uf==='SP'?'#b91c1c':'#0f766e')},text:v.map(r=>fmt(r.doses_per_case,1)),textposition:'outside',customdata:v.map(r=>[r.doses_2026,r.cases_2026]),hovertemplate:'%{customdata[0]} doses / %{customdata[1]} casos<extra></extra>'}],lay({yaxis:{title:L==='pt'?'doses aplicadas por caso (2026)':'doses given per case (2026)',range:[0,14]},hovermode:'closest'}),cfg);
+ Plotly.react('c_vac',[{type:'bar',x:v.map(r=>r.uf),y:v.map(r=>r.doses_per_case),marker:{color:v.map(r=>r.uf==='SP'?'#b91c1c':'#3A3A3D')},text:v.map(r=>fmt(r.doses_per_case,1)),textposition:'outside',customdata:v.map(r=>[r.doses_2026,r.cases_2026]),hovertemplate:'%{customdata[0]} doses / %{customdata[1]} casos<extra></extra>'}],lay({yaxis:{title:L==='pt'?'doses aplicadas por caso (2026)':'doses given per case (2026)',range:[0,14]},hovermode:'closest'}),cfg);
 }
 
 // scenario model, same formula as src/mpox/analysis.py::scenario
@@ -278,8 +278,8 @@ function scen(){
  const ci=a.findIndex(r=>{const d=new Date(r.w+'T12:00:00'),e=new Date(ev+'T12:00:00');return e>=d&&(e-d)<7*864e5});
  const tot=a.reduce((x,r)=>x+r.c,0),totb=b.reduce((x,r)=>x+r.c,0),peak=Math.max(...a.slice(ci).map(r=>r.c));
  document.getElementById('v1').textContent=fmt(a[ci].c);document.getElementById('v2').textContent=fmt(peak);document.getElementById('v3').textContent=fmt(tot);document.getElementById('v4').textContent=C>0?fmt(totb-tot):'–';
- const traces=[{x:a.map(r=>r.w),y:a.map(r=>r.c),name:L==='pt'?'cenário escolhido':'chosen scenario',mode:'lines+markers',line:{color:'#0f766e',width:3}}];
- if(C>0)traces.push({x:b.map(r=>r.w),y:b.map(r=>r.c),name:L==='pt'?'mesmo cenário sem vacina':'same, no vaccine',mode:'lines',line:{color:'#94a3b8',dash:'dash'}});
+ const traces=[{x:a.map(r=>r.w),y:a.map(r=>r.c),name:L==='pt'?'cenário escolhido':'chosen scenario',mode:'lines+markers',line:{color:'#3A3A3D',width:3}}];
+ if(C>0)traces.push({x:b.map(r=>r.w),y:b.map(r=>r.c),name:L==='pt'?'mesmo cenário sem vacina':'same, no vaccine',mode:'lines',line:{color:'#8A8A8F',dash:'dash'}});
  Plotly.react("c_scen",traces,lay({shapes:[{type:'rect',x0:'2027-02-05',x1:'2027-02-10',yref:'paper',y0:0,y1:1,fillcolor:'rgba(180,83,9,.15)',line:{width:0}}],annotations:[{x:'2027-02-07',yref:'paper',y:1.04,text:T[L].carn+' 2027',showarrow:false,font:{color:'#b45309'}}],yaxis:{title:T[L].axCases,rangemode:'tozero'}}),cfg);
 }
 function cal(){const v=document.getElementById('evd').value;if(!v)return;const e=new Date(v+'T12:00:00');const f=n=>{const d=new Date(e);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};document.getElementById('d1').textContent=fdate(f(14));document.getElementById('d2').textContent=fdate(f(14));document.getElementById('d3').textContent=fdate(f(42))}
